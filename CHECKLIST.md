@@ -1,10 +1,14 @@
 # SETS — shared checklist
 
-Updated: 2026-09-06T07:36:48.214Z · Reviewed through 2026-09-06
+Updated: 2026-09-19T20:45:29.832Z · Reviewed through 2026-09-06
 
 - web: The repaired progression release is now served, with V2 on by default and a saved opt-out respected. Fable’s latest wording and Save changes work are preserved. Four saving defects were repaired and independently reviewed. The full suite passes 8,163 tests with zero failures and two existing skips; all 96 checked progression outputs match in the served build. Physical-phone and authenticated workout acceptance remain separate. The existing cache-safe deployment passed asset checksums, content types, exact build identity and the missing-file check, retaining the previous build’s complete asset generation.
 - backend: Development testing is available under the existing model. Verify the connection and test-account separation; installed deletion and retention behavior still needs checking.
 - next: Finish physical-phone and authenticated save/reload checks for the released progression changes. Quiet automatic recovery retains its 14 controlled phone passes but is still a separate unintegrated candidate. GEN-28 remains a separate prototype. Continue data-protection repairs and the remaining checklist work; this progression release does not close those tasks.
+
+> 12 September update records a bounded candidate review, not a whole-app audit or release. Product failures, evidence gaps and test defects are tracked separately; earlier tasks retain their own dated evidence.
+
+> 10 September update covers resistance-band task intake only. Other records retain their own review dates; no new whole-app audit or release is claimed.
 
 > Latest progression release verification: 6 September 2026. Other task evidence retains its own date. There are 90 current tasks and 123 archived records; these are work items, not a completion percentage or a count of confirmed bugs.
 
@@ -150,6 +154,78 @@ Existing source logic can offer a separate set-count change when a new drop or m
 
 Next: Compare the original and current chain layout when counting extra normal sets. Suppress the false count entry, preserve genuine added-set choices, and test both adjacent and older continuation layouts.
 
+### Allow the next workout after interrupted-finish recovery
+
+ID: sets-20260910-finish-repair-race · Data protection and sync · Assigned to Codex · Record updated 2026-09-10
+
+The latest unreleased candidate now finishes the interrupted workout correctly. Independent review still finds that a retained background-repair record blocks every attempt to start the next workout, including after reopening.
+
+Next: Safely retire a background repair once durable evidence proves that the same workout has finished and the repair is obsolete. Preserve genuine pending changes, then verify the complete recovery-to-next-workout sequence before and after reopening.
+
+### Show consistent Smith equipment after sync
+
+ID: sets-20260912-smith-projection-parity · Settings and gym equipment · Assigned to Codex · Record updated 2026-09-12
+
+The retained synced-projection test still fails: Settings and sync mappings can show different Smith equipment availability. This remains solely a gate for the separately held synced package, not a local-only release finding.
+
+Next: Apply the same owner-preserving normalization across synced projections and verify identical stored-gym inputs. Keep the synced package held until its behavior and service acceptance pass.
+
+### Preserve exact weight when typing overlaps a unit change
+
+ID: sets-20260919-numpad-batched-unit-precision · Workout screens and history · Assigned to Codex · Record updated 2026-09-19
+
+The latest review still reproduces the two disclosed overlapping-input precision cases. This remains a lower-priority, nonblocking source-test edge case; sequential actions pass, and no physical-phone reproduction or completed-history write is established.
+
+Next: Associate each input with its original unit and update order so an older typing update cannot overwrite a newer conversion. Keep the exact underlying weight separate from the rounded display, and test both sequential and overlapping actions.
+
+### Make the equipment replacement picker visible and usable
+
+ID: sets-20260919-equipment-nested-picker · Workout screens and history · Assigned to Codex · Record updated 2026-09-19
+
+The new replacement picker opens behind its Review Changes sheet and cannot receive pointer input. A development-browser hit test confirms the obstruction; physical-device acceptance remains open.
+
+Next: Give the nested picker correct stacking, pointer access and keyboard focus while preserving standalone use. Verify an actual visible selection in the browser and on a device.
+
+### Preserve manual set targets when returning to a gym
+
+ID: sets-20260919-equipment-revert-manual-targets · Workout screens and history · Assigned to Codex · Record updated 2026-09-19
+
+Switching back to the earlier gym can discard targets edited for individual sets because the revert comparison omits those edits. Set-type and weekly per-set changes are also affected in source tests.
+
+Next: Compare all relevant authored targets and ownership before restoring an exercise. Keep and name manually edited substitutes, including per-set, set-type and weekly changes.
+
+### Restore unchanged exercises correctly in weekly plans
+
+ID: sets-20260919-equipment-revert-weekly-state · Workout screens and history · Assigned to Codex · Record updated 2026-09-19
+
+An untouched exercise in a plan with weekly target changes can be mistaken for a manual edit, so switching back to the earlier gym fails to restore the original exercise.
+
+Next: Compare the same kind of target state for the same training week. Restore the original exercise while keeping its weekly targets, and still protect genuine later edits.
+
+### Refresh replacement choices when targets or equipment change
+
+ID: sets-20260919-equipment-row-pick-refresh · Workout screens and history · Assigned to Codex · Record updated 2026-09-19
+
+A previously chosen replacement can overwrite newer set and rep targets, or remain selected after its required gym equipment becomes unavailable. These are mounted update tests, not a physical-phone sequence.
+
+Next: Rebuild the chosen exercise from the current targets and gym, or invalidate choices when the proposal changes. Recheck availability before Apply and refuse outdated choices.
+
+### Restore both sides of a superset when returning to a gym
+
+ID: sets-20260919-equipment-revert-superset-symmetry · Workout screens and history · Assigned to Codex · Record updated 2026-09-19
+
+The new revert flow can restore one exercise’s pairing while leaving its partner unpaired. Related malformed pair data can also retain a dangling link.
+
+Next: Validate and restore the complete pair together, including pairing-only changes. Restore both sides or keep both unpaired, and preserve later manual edits to either exercise.
+
+### Show retained-edit warnings even when nothing is restored
+
+ID: sets-20260919-equipment-revert-warning-visibility · Workout screens and history · Assigned to Codex · Record updated 2026-09-19
+
+When every affected exercise was manually edited, the revert correctly keeps those edits but hides the warnings and says no changes are needed under text claiming restoration.
+
+Next: Show named warnings independently of how many exercises change. Clearly explain when none were restored and why the edited exercises were kept.
+
 ## Next release
 
 
@@ -205,11 +281,11 @@ Next: Reuse the single-category restriction until reliable all-or-nothing deleti
 
 ### Verify scanner photo retention and expiry
 
-ID: sets-legacy-014 · Data protection and sync · Assigned to You · Record updated 2026-09-05
+ID: sets-legacy-014 · Data protection and sync · Assigned to You · Record updated 2026-09-12
 
-No enforced photo expiry was established from the repository. An external cleanup job may exist and still needs checking.
+Independent read-only review checked deployed reporting and cleanup code plus the reporting database function. Automatic cleanup scheduling and deletion were not verified; an external scheduler may exist.
 
-Next: Inspect actual retention and cleanup first, then implement the agreed expiry and account-deletion coverage.
+Next: Verify the actual cleanup schedule and agreed photo-retention/consent behavior, then demonstrate automatic expiry and account-deletion coverage under an approved service test. Deployed cleanup code alone is not proof of deletion.
 
 ### Check single-arm targets and remaining ATLAS cases
 
@@ -547,13 +623,13 @@ The supplied review reports that one unusually heavy typo can blank a V2 plan de
 
 Next: Identify inconsistent evidence without silently editing the athlete’s history. Use the remaining valid evidence or clearly request a correction, and test both engines.
 
-### Define useful progression for band exercises
+### Complete progression using owned resistance bands
 
-ID: sets-20260905-band-progression-policy · Progression · Assigned to Codex · Record updated 2026-09-06
+ID: sets-20260905-band-progression-policy · Progression · Assigned to Codex · Record updated 2026-09-10
 
-The released V2 engine applies the approved rep-based policy; controlled bodyweight/plus/single-arm outputs and the reviewed ownership checks pass. The latest separate band review is parked and has not been implemented. Complete band-specific phone acceptance remains open.
+The founder supplied the exact resistance-band rules. A separate local engine checkpoint covers owned weight combinations; complete app, actual-history and phone acceptance remain open.
 
-Next: Verify band exercise flows on the phone. Review the parked band-specific findings as a separate scope, preserving the released rep-based policy and keeping removed ceiling-card wording removed.
+Next: Reuse the reviewed local engine work. Use only reachable owned-band combinations in both engines, retain rep-only behavior at zero load or without inventory, and preserve existing progression fixes through combined app acceptance.
 
 ### Make engine checks reject unusable plans and unexplained stagnation
 
@@ -675,6 +751,230 @@ Four independently reproduced saving defects are repaired in the served release:
 
 Next: Verify the released Save changes sheet on the phone: edit a target, insert or remove a chain, add a normal set, choose which changes to save, then reopen the program. Keep the frozen ownership and count checks.
 
+### Track owned looped and handle bands
+
+ID: sets-20260910-bands-inventory · Settings and gym equipment · Assigned to Codex · Record updated 2026-09-10
+
+Capture band ranges and quantities in the approved bands setup. Related local quantity work exists; combined saving and sync activation still need acceptance.
+
+Next: Reuse the existing quantity work. Use each band’s maximum for calculations, preserve unowned bands and older saved data, and verify quantities survive saving and sync before activation.
+
+### Use one band-stack calculator throughout the app
+
+ID: sets-20260910-bands-calculator · Settings and gym equipment · Assigned to Codex · Record updated 2026-09-10
+
+The supplied brief fixes how single bands and stacks are chosen, including owned quantities and unit handling. Existing calculator work must be reconciled with that exact contract.
+
+Next: Verify all locked examples, overlapping ranges, stacks of up to four, quantity limits, unit tolerance and out-of-range results. Share the same calculator across recommendations, badges and explanations.
+
+### Finish the approved Bands settings screens
+
+ID: sets-20260910-bands-settings · Settings and gym equipment · Assigned to Codex · Record updated 2026-09-10
+
+Bands belongs below Cable stacks in the consolidated Equipment profile. Existing Settings work needs comparison with the supplied looped-band and handle-band design.
+
+Next: Reuse the approved design for quantity controls and add/edit sheets. Keep current default bands until the pending decision is settled; provide dark and light screenshots for visual approval.
+
+### Show the chosen bands while entering a set
+
+ID: sets-20260910-bands-logger · Workout screens and history · Assigned to Codex · Record updated 2026-09-10
+
+The brief specifies a small weight-cell badge and a band-stack explanation that follow suggested, typed and completed weights. Complete logger acceptance remains open.
+
+Next: Verify every badge and keypad-strip state, keep manual weight entry unrestricted and previous results unchanged, and avoid duplicate plate explanations. Retain the pending keypad-key decision.
+
+### Keep band warm-ups and coaching consistent
+
+ID: sets-20260910-bands-warmups-copy · Progression · Assigned to Codex · Record updated 2026-09-10
+
+Local engine evidence reports suppression of band warm-ups. Final app behavior and wording still need verification against the supplied brief.
+
+Next: Recognize looped and handle bands from their required stations; provide no warm-ups at any logged weight. Keep band names out of coaching and retain removal of the past-the-top card.
+
+### Verify the complete resistance-band experience
+
+ID: sets-20260910-bands-acceptance · Integration and release · Assigned to Codex · Record updated 2026-09-10
+
+Separate local band components do not establish a finished app. Combined behavior, representative real-history replay, visual approval and device acceptance remain open.
+
+Next: Reconcile existing work first, then verify both engines, saved quantities, logger and Settings together. Preserve earlier fixes, complete required final checks and screenshots, and retain the release hold.
+
+### Apply equipment changes to the requested gym
+
+ID: sets-20260910-settings-retry-result · Settings and gym equipment · Assigned to Codex · Record updated 2026-09-10
+
+Independent review of the latest local candidate now passes the wrong-gym reproduction and both same-gym retry cases. The requested gym changes correctly and successful recovery receives an honest result. This is candidate evidence, not a live-app fix.
+
+Next: Preserve the verified gym-identity and retry behavior through the final integrated build. Complete authenticated, device and release acceptance; the separate workout-recovery blocker still prevents release.
+
+### Keep completed Manual warm-ups completed
+
+ID: sets-20260912-manual-warmup-identities · Workout screens and history · Assigned to Codex · Record updated 2026-09-12
+
+The original Manual warm-up completion failure passes on the latest local candidate, along with saved-plan and identity-resolution controls. Completed rows retain their connection to the plan after unrelated preference changes.
+
+Next: Preserve the verified identity behavior in the final integrated build and complete device acceptance. This closes the reported candidate defect, not the overall release.
+
+### Preserve unrelated equipment choices during Smith cleanup
+
+ID: sets-20260912-smith-default-ownership · Settings and gym equipment · Assigned to Codex · Record updated 2026-09-12
+
+The Smith default-ownership fix remains accepted on the latest local candidate. Exact binding and additional controls preserve unrelated choices; the separate synced-projection issue remains open.
+
+Next: Preserve the reviewed ownership controls through integration and device acceptance; handle synced projection under its separate task.
+
+### Refresh Smart warm-ups when muscle credit expires
+
+ID: sets-20260912-smart-warmup-expiry · Workout screens and history · Assigned to Codex · Record updated 2026-09-12
+
+The original mounted-expiry case now passes: ordinary elapsed time updates the warm-up plan, and newer evidence resets the deadline correctly. A separate future-timestamp timer defect is tracked as a successor.
+
+Next: Preserve ordinary expiry and cancellation controls while fixing the separate future-timestamp timer issue. Complete final app acceptance after the successor repair.
+
+### Let users resolve the shared-scan report limit
+
+ID: sets-20260912-scan-report-recovery · Settings and gym equipment · Assigned to Codex · Record updated 2026-09-12
+
+The original missing Stop sharing action remains fixed in the local candidate, and ordinary removal passes. A newly discovered overlap between sharing and removal has its own task; overall reporting acceptance remains open.
+
+Next: Preserve the working client/handler actions while fixing the concurrent refresh successor. Complete consent, retention, authenticated and device acceptance before release.
+
+### Make protected plate tests prove the approved behavior
+
+ID: sets-20260912-plate-test-contract · Integration and release · Assigned to Codex · Record updated 2026-09-12
+
+The reviewer verified the founder-approved evidence correction: protected tokens now identify the actual result assertions, and the inaccurate preservation explanation is corrected. The original evidence finding is closed on this candidate.
+
+Next: Preserve the approved assertion contract and rerun the applicable gate on the final integrated source. No additional test weakening or re-pin is authorised by this status update.
+
+### Fix the zero-second time-format test failure
+
+ID: sets-20260912-zero-second-test-format · Integration and release · Assigned to Codex · Record updated 2026-09-12
+
+The corrected zero-second fixture passes the targeted whole-minute reproduction and the full recovered-session suite on the latest local candidate. The original formatting defect is closed for those inputs.
+
+Next: Preserve equivalent-time normalization and exact value assertions through final verification; keep the original failing fixture as regression evidence.
+
+### Keep removed shared scans out of delayed list results
+
+ID: sets-20260912-shared-scan-list-order · Settings and gym equipment · Assigned to Codex · Record updated 2026-09-12
+
+The original delayed-list resurrection case and visible retry controls now pass. A different overlap can still hide a newly shared report after another removal; that successor is tracked separately.
+
+Next: Preserve old-response rejection, normal removal and retry behavior while fixing the concurrent refresh successor. Complete final reporting acceptance afterward.
+
+### Prevent warm-up timer loops after a device-clock correction
+
+ID: sets-20260912-warmup-future-timer · Workout screens and history · Assigned to Codex · Record updated 2026-09-12
+
+The latest local-only source candidate passes the original future-timestamp failure and added timer controls. Delays stay bounded, long deadlines still expire, and replacement or closing the view cancels the correct timer. The old candidate still reproduces the failure.
+
+Next: Preserve the independently verified timer behavior through the final integrated build and device checks. The source review is accepted; no built or deployed app acceptance is claimed.
+
+### Keep newly shared scans manageable during another removal
+
+ID: sets-20260912-shared-scan-refresh-after-removal · Settings and gym equipment · Assigned to Codex · Record updated 2026-09-12
+
+The latest local-only source candidate passes the original concurrent share/removal failure and eleven management scenarios. A fresh list after removal keeps new reports manageable while rejecting stale responses; failure and retry controls pass.
+
+Next: Preserve the reviewed ordering and retry behavior through the final build, then complete authenticated reporting, retention and device acceptance. No live photos were changed during these tests.
+
+### Changing units must preserve automatic weight mirroring
+
+ID: sets-20260912-unit-change-mirror-ownership · Workout screens and history · Assigned to Codex · Record updated 2026-09-19
+
+The latest local candidate passes the original unit-conversion mirroring cases. Rejected row code still fails those same controls; passive conversion and intentional edits are now distinguished correctly in the reviewed inputs.
+
+Next: Preserve the accepted unit and typing controls through the successor fixes and final device/build checks. This is local candidate evidence, not a deployed-app fix.
+
+### Release old auto-filled values when progression is enabled
+
+ID: sets-20260912-existing-autofill-progression · Workout screens and history · Assigned to Codex · Record updated 2026-09-19
+
+The newer local candidate passes the original untouched-copy cases, including changing units and turning progression off again while the editor is open. A separate regression affecting genuine typing is tracked separately; this release-clearing repair is not verified live.
+
+Next: Preserve all passing untouched-copy controls while repairing the separate genuine-edit regression, then verify the final build and device behavior.
+
+### Make the protected Plus test independent of today’s date
+
+ID: sets-20260912-plus-contract-clock · Integration and release · Assigned to Codex · Record updated 2026-09-19
+
+The founder-approved clock correction now passes the historical Plus contract under later outer dates, without changing its assertions. The original fixture still reproduces its calendar dependency, preserving the diagnosis and old-failure evidence.
+
+Next: Preserve the approved fixed-clock contract and separate stale-history coverage through final integration. No further protected-test change or re-pin is authorised by this acceptance record.
+
+### Make progression sub-switches inactive when the master is off
+
+ID: sets-20260919-progression-master-off-controls · Settings and gym equipment · Assigned to Codex · Record updated 2026-09-19
+
+The newer local candidate passes the original master-off interaction cases and the on/off/on sequence. Sub-switches are inactive while the master is off, with saved choices preserved for re-enabling. This has not been verified in a released build.
+
+Next: Preserve these passing controls through the remaining repairs, then verify keyboard, pointer and accessibility behavior in the final build and on a device.
+
+### Keep keyboard focus on the newly opened swipe row
+
+ID: sets-20260919-swipe-row-focus-handoff · Settings and gym equipment · Assigned to Codex · Record updated 2026-09-19
+
+The newer local candidate passes the original row-to-row keyboard focus case and related dismissal and lifecycle checks. This is candidate evidence, not a deployed-app fix.
+
+Next: Preserve the passing handoff, Escape, removal and unmount controls through the remaining repairs, then confirm focus and touch behavior in the final build.
+
+### Keep both rest-timer controls visible on narrow screens
+
+ID: sets-20260919-narrow-rest-timer-controls · Workout screens and history · Assigned to Codex · Record updated 2026-09-19
+
+The original ten-minute timer case now fits at the reviewed narrow-screen width. A still narrower, unsupported width retains text overlap and is recorded as a limitation. This is source-browser evidence, not device acceptance.
+
+Next: Preserve both visible controls at the established supported width and larger sizes. Check the final build on a device; do not claim the smaller-width overlap has been fixed.
+
+### Keep Settings styling from changing workout customization
+
+ID: sets-20260919-customize-settings-style-scope · Workout screens and history · Assigned to Codex · Record updated 2026-09-19
+
+The newer local candidate restores the earlier row sizes, spacing and corners in Customize Quick Actions. Intended Settings styling and ordinary Quick Actions controls also pass the reviewed checks.
+
+Next: Preserve the actual customization and Settings component checks through the remaining repair, then confirm the final rendered build.
+
+### Make option-picker keyboard behavior match its controls
+
+ID: sets-20260919-option-picker-keyboard · Settings and gym equipment · Assigned to Codex · Record updated 2026-09-19
+
+The candidate now lets arrow keys move focus between options and requires explicit activation to select and close. The reviewer accepts this interaction under the current product contract; the retained cases pass.
+
+Next: Preserve focus movement without accidental selection, explicit activation and closing behavior. Verify final-build keyboard and assistive interaction on a device.
+
+### Preserve genuinely typed values after auto-fill is cleared
+
+ID: sets-20260919-numpad-edited-session-preservation · Workout screens and history · Assigned to Codex · Record updated 2026-09-19
+
+The newer local candidate passes the original genuine-typing cases, including entering the same opening number and completing with those explicit reps. Adjustment controls also count as deliberate edits. Final-build and device acceptance remain open.
+
+Next: Preserve the passing key, adjustment, conversion and completion cases through the equipment fixes, then check the final build on a device.
+
+### Keep manual reps when the active input is tapped again
+
+ID: sets-20260919-numpad-active-field-retap · Workout screens and history · Assigned to Codex · Record updated 2026-09-19
+
+The newer local candidate passes the original reps-field retap and later progression checks. Tapping the active input preserves manual ownership and the entered value in the reviewed cases. This is candidate evidence, not live acceptance.
+
+Next: Retain retap, fresh-session, propagation and later progression controls through the remaining fixes; confirm the final build on a device.
+
+### Keep the selected gym when adjusting workout time
+
+ID: sets-20260919-equipment-apply-stale-gym · Settings and gym equipment · Assigned to Codex · Record updated 2026-09-19
+
+The newer local candidate passes the original equipment Apply, later gym switch and time Apply sequence. The latest gym is preserved in the reviewed workout-start arguments. Final-build and device acceptance remain open.
+
+Next: Preserve the passing Apply/Cancel and time-adjustment controls through the replacement/revert repairs, then verify the final build on a device.
+
+### Preserve unaffected supersets during equipment adjustments
+
+ID: sets-20260919-equipment-adjust-superset-preservation · Workout screens and history · Assigned to Codex · Record updated 2026-09-19
+
+The newer local candidate preserves unaffected compatible pairs in the original equipment-adjustment and no-change cases. The separate new revert flow has a pair-restoration defect tracked independently.
+
+Next: Retain original unaffected-pair, no-change and one-member-replaced controls while fixing the separate revert relationship issue. Verify the final build and workout flow.
+
 ## Planned
 
 ### Accept the exact integrated release before publishing it
@@ -716,6 +1016,14 @@ ID: sets-20260905-public-prototype-pages · Copy, exercise content and exports �
 Prototype-page publication needs an explicit keep, label, archive or remove decision. Availability alone is not proof of a bug.
 
 Next: Inventory shipped pages and links and make a recommendation for each before changing publication.
+
+### Agree how workouts adopt physical equipment tracking
+
+ID: sets-20260919-equipment-lineage-start-migration · Settings and gym equipment · Assigned to You · Record updated 2026-09-19
+
+The reviewed candidate validates physical equipment tracking when it is present, but does not populate it when a workout starts. Enabling this changes equipment ownership and which workouts can start; it needs a separate migration decision.
+
+Next: Agree the migration before activation, covering existing programs and templates, old and new equipment records, unavailable equipment, progression and history. Keep it separate from the two equipment-sheet repairs.
 
 ## In progress
 
@@ -1739,3 +2047,11 @@ ID: sets-legacy-146 · Step 6 — New coaching (last, on solid ground) · Assign
 An earlier experiment compared two ways to rebuild after an unsuccessful weight increase.
 
 Next: Retain this earlier record. Reopen a new report separately if the behavior recurs.
+
+### Clear current body weight without deleting history
+
+ID: sets-20260912-clear-current-bodyweight · Settings and gym equipment · Assigned to Codex · Record updated 2026-09-12
+
+The reviewer records Aadam’s accepted product decision: use the weight log as the source of truth and retire the separate clear-current action. This is no longer treated as a defect requiring restoration.
+
+Next: Retain the accepted decision and history-preserving weight-log behavior. Do not restore the separate action without a new product instruction.
